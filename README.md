@@ -41,7 +41,7 @@ pip install -r requirements.txt
 - `space_images_download.py` - вспомогательный скрипт, который отвечает за скачивание картинок(импортируется в основные файлы)
 - `fetch_spacex_images.py` - скачивает фото запусков SpaceX
 ```
-photo_space> python fetch_spacex_images.py --id 5eb87d46ffd86e000604b388
+python fetch_spacex_images.py --id 5eb87d46ffd86e000604b388
 ```
 - `fetch_nasa_apod.py` - скачивает Astronomy Picture of the Day (APOD) от NASA
 - `fetch_nasa_epic.py` - скачивает EPIC-фото Земли от NASA
@@ -59,6 +59,7 @@ python publish_auto_photos_tg.py -h 5
 - `TG_CHAT_ID` - Telegram Channel ID
 - `DIRECTORY` - папка, куда будут устанавливаться ваши фотографии космоса(например, `images`)
 - `PHOTO_PATH` - полный путь для конкретной картинки(например, `images\space_photo_5.jpg`)
+
 
 
 
