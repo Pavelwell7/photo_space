@@ -20,7 +20,8 @@ def download_images(url, path):
     env = Env()
     env.read_env()
     headers = {'User-Agent': 'Mozilla/5.0'}
-    query_params = {'api_key': token}
+    token = env('SPACE_TOKEN', 'DEMO_KEY')
+    query_params = {}
 
     try:
         extension = get_image_extension(url)
@@ -30,10 +31,11 @@ def download_images(url, path):
 
     if not any(path.endswith(ext) for ext in ['.jpg', '.png', '.gif', '.jpeg']):
         path = f"{path}{extension}"
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers, params = )
     response.raise_for_status()
 
     with open(path, 'wb') as file:
         file.write(response.content)
     print(f"Сохранено: {os.path.basename(path)}")
+
 
