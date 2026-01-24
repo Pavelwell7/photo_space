@@ -2,7 +2,7 @@ import os
 import requests
 from datetime import datetime
 from environs import Env
-from space_images_download import download_images
+from space_images_download import download_image
 
 
 def fetch_epic_images(token):
@@ -43,7 +43,7 @@ def fetch_epic_images(token):
         )
         query_params = {'api_key': token}
         try:
-            download_images(actual_url, f'images/epic_{image_name}.png', query_params)
+            download_image(actual_url, f'images/epic_{image_name}.png', query_params)
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 503:
                 print(f'Ошибка 503 при загрузке {image_name}: сервер перегружен')
@@ -58,3 +58,4 @@ def main():
 if __name__ == '__main__':
 
     main()
+
