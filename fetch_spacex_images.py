@@ -1,7 +1,7 @@
 import os
 import requests
 import argparse
-from space_images_download import download_images
+from space_images_download import download_image
 
 
 def fetch_spacex_last_launch(launch_id):
@@ -13,7 +13,7 @@ def fetch_spacex_last_launch(launch_id):
     links = launch_data.get('links', {}).get('flickr', {}).get('original', [])
 
     for i, link in enumerate(links, 1):
-        download_images(link, f'images/space_photo_{i}')
+        download_image(link, f'images/space_photo_{i}')
 
 
 if __name__ == '__main__':
@@ -32,4 +32,5 @@ if __name__ == '__main__':
         default='latest'
     )
     args = parser.parse_args()
+
     fetch_spacex_last_launch(args.id)
