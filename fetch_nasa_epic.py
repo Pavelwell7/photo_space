@@ -42,10 +42,8 @@ def fetch_epic_images(token):
             f'{formatted_date}/png/{image_name}.png'
         )
         query_params = {'api_key': token}
-        response = requests.get(base_url, params=query_params)
-        actual_url = response.url
         try:
-            download_images(actual_url, f'images/epic_{image_name}.png')
+            download_images(actual_url, f'images/epic_{image_name}.png', query_params)
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 503:
                 print(f'Ошибка 503 при загрузке {image_name}: сервер перегружен')
@@ -58,4 +56,5 @@ def main():
 
 
 if __name__ == '__main__':
+
     main()
