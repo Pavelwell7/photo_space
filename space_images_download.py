@@ -1,7 +1,7 @@
 import requests
 import os
 from urllib.parse import urlparse, unquote
-
+from environs import Env
 
 def get_image_extension(url):
     parsed_url = urlparse(url)
@@ -17,7 +17,10 @@ def get_image_extension(url):
 
 
 def download_images(url, path):
+    env = Env()
+    env.read_env()
     headers = {'User-Agent': 'Mozilla/5.0'}
+    query_params = {'api_key': token}
 
     try:
         extension = get_image_extension(url)
@@ -33,3 +36,4 @@ def download_images(url, path):
     with open(path, 'wb') as file:
         file.write(response.content)
     print(f"Сохранено: {os.path.basename(path)}")
+
