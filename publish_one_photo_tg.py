@@ -17,14 +17,7 @@ def send_photo_to_telegram(photo_path, tg_chat_id, bot):
             photo=image,
             chat_id=tg_chat_id,
         )
-
-
-def publish_one_photo_tg(tg_chat_id, bot, directory, photo_path):
-
-    if photo_path is None:
-        photo_path = get_random_photo_path(directory)
-
-    send_photo_to_telegram(photo_path, tg_chat_id, bot)
+)
 
 
 def main():
@@ -36,8 +29,12 @@ def main():
     bot = telegram.Bot(tg_token)
     directory = env('DIRECTORY')
     photo_path = env('PHOTO_PATH', default=None)
-    publish_one_photo_tg(tg_chat_id, bot, directory, photo_path)
+    if photo_path is None:
+        photo_path = get_random_photo_path(directory)
+
+    send_photo_to_telegram(photo_path, tg_chat_id, bot
 
 
 if __name__ == '__main__':
+
     main()
