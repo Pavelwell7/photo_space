@@ -1,7 +1,7 @@
 import os
 import requests
 from environs import Env
-from space_images_download import download_images
+from space_images_download import download_image
 
 
 def fetch_nasa_apod_images(token, count = 30) :
@@ -24,7 +24,7 @@ def fetch_nasa_apod_images(token, count = 30) :
         image_date = item.get('date', index)
 
         try:
-            download_images(image_url, f'images/nasa_apod_{image_date}')
+            download_image(image_url, f'images/nasa_apod_{image_date}')
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 503:
                 print(f'Ошибка 503 при загрузке {image_url}: сервер перегружен ')
@@ -38,4 +38,5 @@ def main():
     fetch_nasa_apod_images(token)
 
 if __name__ == '__main__':
+
     main()
