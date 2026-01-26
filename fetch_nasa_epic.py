@@ -41,9 +41,9 @@ def fetch_epic_images(token):
             f'https://api.nasa.gov/EPIC/archive/natural/'
             f'{formatted_date}/png/{image_name}.png'
         )
-        query_params = {'api_key': token}
+
         try:
-            download_image(actual_url, f'images/epic_{image_name}.png', query_params)
+            download_image(base_url, f'images/epic_{image_name}.png', token)
         except requests.exceptions.HTTPError as e:
             if e.response.status_code == 503:
                 print(f'Ошибка 503 при загрузке {image_name}: сервер перегружен')
@@ -56,6 +56,4 @@ def main():
 
 
 if __name__ == '__main__':
-
     main()
-
